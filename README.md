@@ -11,7 +11,7 @@ A Codex/Claude skill for legally downloading, retrying, and reading academic PDF
    - WebVPN：`https://webvpn.zju.edu.cn/`
    - 求是学术搜索 / Summon：`https://zju.summon.serialssolutions.com/`
 2. 确认这个 Chrome 里能正常访问目标文献页面，最好能手动打开一次 PDF 或“在线全文”。
-3. 在 Chrome 地址栏打开 `chrome://inspect/#remote-debugging`，勾选 `Allow remote debugging for this browser instance`。
+3. 优先使用当前宿主已支持的浏览器控制。仅在选择旧的 CDP 代理方案时，才需要在 `chrome://inspect/#remote-debugging` 允许该 Chrome 实例的远程调试。
 4. 告诉 Codex/Claude 你的文献清单，例如 DOI、题目或 PMID，并说明输出文件夹。
 5. agent 会通过你已经登录的 Chrome 会话检索、打开 PDF、保存主文和补充材料，并生成下载记录。
 6. 如果网页要求验证码、Cloudflare、人机验证、扫码、短信/OTP 或二次认证，需要你本人在 Chrome 里完成；agent 不绕过这些验证，也不自动点击出版商的人机验证。
@@ -25,6 +25,8 @@ A Codex/Claude skill for legally downloading, retrying, and reading academic PDF
 ```text
 请使用 zju-literature-downloader，通过我已经登录的浙大图书馆/WebVPN Chrome 会话，下载下面这些 DOI 的 PDF 和补充材料，并生成 manifest。
 ```
+
+**Chrome 能列标签却读不了页面？** 用户同意后，可用[独立 Playwright 窗口](references/independent-playwright.md)：复用已安装的 Chrome，在选定目录用单独配置启动，先测试保存，再用一篇真实论文验证。登录或人机验证仍由用户完成；浏览器保存的文件须核验后才算下载成功。
 
 ## What It Solves
 
@@ -50,7 +52,7 @@ Small batches are supported when the user provides a definite DOI/title/PMID lis
 
 ## Preconditions
 
-Before using the skill:
+The default route uses the user's authorized browser session. The legacy CDP-proxy route has these additional setup requirements; the [independent Playwright route](references/independent-playwright.md) does not need the Chrome extension, the proxy, or the remote-debugging setting:
 
 1. Chrome is open.
 2. The user has personally logged in to Zhejiang University Library / WebVPN / Summon in Chrome.

@@ -25,6 +25,8 @@ Do not inspect or export cookies, passwords, local storage, browser profiles, or
 
 For a resumed batch, a stalled PDF, an unavailable control tool, or a `View PDF` redirect loop, first read [references/browser-download-recovery.md](references/browser-download-recovery.md). Establish current capabilities before requesting repeated user action.
 
+If the Chrome extension lists tabs but cannot read or open even a harmless test page, do not diagnose WebVPN from that result. With user authorization and no browser or publisher access denial to evade, use the [independent Playwright window](references/independent-playwright.md). Verify one real article before scaling. Keep the already authenticated window whenever usable.
+
 The following describes the existing Chrome/CDP-proxy route, not universal prerequisites. Prefer the host's supported browser/download tools when they can use the user's authorized session and chosen destination. Do not install or expose a debugging endpoint just because this checklist mentions one.
 
 For the Chrome/CDP-proxy route, confirm these conditions:

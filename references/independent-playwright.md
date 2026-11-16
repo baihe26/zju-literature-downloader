@@ -1,0 +1,13 @@
+# Independent Playwright Window
+
+Use this fallback when the normal browser bridge cannot read or act on a harmless page even though it lists tabs, and the user authorizes a separate browser. A tool transport failure is not evidence that WebVPN or a publisher login failed. Do not use this route to evade a denied permission, CAPTCHA, subscription, site restriction, or browser security warning.
+
+1. Check the installed Chrome and a trusted, locally resolvable Node.js `playwright` package. Reuse them rather than automatically installing anything. Confirm an absolute, writable working directory with space on the user's selected drive. Do not put the browser state in a Git repository or synced folder.
+2. Test once with `node scripts/independent_playwright.cjs --out "D:\Literature\Browser test" --smoke-test`. It checks a loopback page, a click and saved bytes, then closes the test window. This does not prove publisher access.
+3. Launch in the user's interactive desktop with `node scripts/independent_playwright.cjs --out "D:\Literature\Browser session"`. Optionally add `--url "https://doi.org/<public DOI>"` when starting on a known article rather than WebVPN. Keep the launcher running for the visible Chrome window. It uses a separate profile, keeps Chromium sandboxing on, and does not expose a remote-debugging port, export session data, change proxies, or alter everyday Chrome.
+4. Let the user complete any sign-in, MFA or human check in that window, without sharing credentials. Use the library's actual licensed resource link. The launcher starts on one landing page and monitors completed browser download events; it does not remotely drive a running window or solve publisher prompts. The user can open the official article and click its PDF download. If it renders inline without an event, use the viewer's normal Download action or prompt the user to save to the agreed directory.
+5. Inspect `pending-verification` for saved files and check PDF signature, page parsing and title/DOI. Keep supplement and article identities separate. Record where the file came from; an open university-repository PDF tests real file retrieval, not subscription entitlement. Require one verified authorized publisher PDF before small-batch institutional use.
+
+The session directory contains private browser state. Do not collect its cookies, share it, commit it, or delete or restart it just to retest an active login.
+
+References: [Playwright browser launch](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-persistent-context), [Playwright downloads](https://playwright.dev/docs/downloads).

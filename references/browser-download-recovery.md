@@ -45,6 +45,8 @@ Network/browser configuration changes require scoped authorization and a lawful 
 
 If a supported external browser is genuinely needed and authorized, reuse an installed runtime/browser where appropriate. Choose approved paths for profile, cache, temporary files and downloads before launch. Review an installer before running it; do not blindly execute an attachment or install a redundant browser. With Playwright launches, explicitly preserve Chromium sandboxing (`chromium_sandbox=True`); see the [official BrowserType documentation](https://playwright.dev/python/docs/api/class-browsertype). Native attachment can have different limitations and is not a proven fix for publisher access. If a debugging endpoint is explicitly authorized and permitted, bind/check loopback only; a host-denied attachment must not be retried by another method.
 
+For the specific failure where extension tab inventory works but even a neutral page read/open times out, use the [independent Playwright window](independent-playwright.md) with user authorization. This uses a fresh, visible profile and ordinary browser downloads; it does not recover or export the daily Chrome session.
+
 ## Continue A Batch Without Losing Work
 
 - Reconcile files, expected DOI/title, and known SI before opening pages. Keep old extracted text and per-paper notes; metadata-only records do not satisfy full-text requests.
